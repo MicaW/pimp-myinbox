@@ -1,6 +1,6 @@
-# Optional: tidy Gmail into labels
+# Step 3: sort Gmail into labels
 
-Only do this with the person's clear yes. Labels are added. Nothing is archived, deleted or moved out of the inbox.
+Do this after the person says yes (step 2 asks). Labels are added. Nothing is archived, deleted or moved out of the inbox.
 
 ## 1. Agree the label set
 
