@@ -119,6 +119,8 @@ Keep it short:
 
 ## Changing it later
 
+- **Refresh now:** if they ask to refresh before Sunday, run the steps of the weekly prompt in `references/weekly-tasks.md` in the chat.
+
 - **Words:** `db_str_replace` on `files/index.html`, field `text`, with the version from your last write. Keep the page free of double quotes and backslashes.
 - **Look:** read `references/design.md` first.
 - **New section:** add a dataset, a `data-draw` element and its `dash.draw`, and a line in the weekly task.

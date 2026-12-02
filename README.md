@@ -10,6 +10,8 @@ You give Claude access to your Gmail. It reads your inbox, sorts it into clear l
 
 *Screenshots use made-up sample data.*
 
+**New here? Follow the step-by-step [setup guide](SETUP.md).** It takes about 10 minutes, then Claude does the rest.
+
 ---
 
 ## At a glance
@@ -180,11 +182,12 @@ Tip: in Claude's connector settings, set Gmail's send, delete and trash tools to
 
 ## Install
 
-1. Download [`dist/pimp-my-inbox.zip`](dist/pimp-my-inbox.zip).
-2. In Claude, go to **Customize → Skills → + → Create skill → Upload a skill**, and choose the ZIP.
-3. Start a new chat and say **"Pimp my inbox"**.
+Full step-by-step instructions, with every click, are in **[SETUP.md](SETUP.md)**. The short version:
 
-Claude Code users can copy the `pimp-my-inbox` folder into their skills directory instead.
+1. In Claude, turn on **code execution** and **skills**, and connect **Gmail**.
+2. Download [`pimp-my-inbox.zip`](https://github.com/MicaW/pimp-myinbox/raw/main/dist/pimp-my-inbox.zip). Don't unzip it.
+3. In Claude, go to **Customize → Skills → + → Create skill → Upload a skill**, and choose the ZIP.
+4. Open a new chat and type **Pimp my inbox**.
 
 ## Limits
 
