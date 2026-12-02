@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Energy",
+  "group": "Home",
+  "via": "Direct debit",
+  "amount": 64,
+  "cadence": "Monthly",
+  "next": "2026-12-07",
+  "status": "Active",
+  "note": ""
+ },
+ {
+  "name": "Phone plan",
+  "group": "Home",
+  "via": "Direct debit",
+  "amount": 16,
+  "cadence": "Monthly",
+  "next": "2026-12-20",
+  "status": "Active",
+  "note": "£18.50 from January"
+ },
+ {
+  "name": "Streaming",
+  "group": "Fun",
+  "via": "Card",
+  "amount": 10.99,
+  "cadence": "Monthly",
+  "next": "2026-12-15",
+  "status": "Active",
+  "note": ""
+ },
+ {
+  "name": "Cloud storage",
+  "group": "Tech",
+  "via": "Card",
+  "amount": 2.99,
+  "cadence": "Monthly",
+  "next": "2026-12-09",
+  "status": "Active",
+  "note": ""
+ },
+ {
+  "name": "Old magazine",
+  "group": "Fun",
+  "via": "PayPal",
+  "amount": 4.5,
+  "cadence": "Monthly",
+  "next": "",
+  "status": "Check",
+  "note": "Still charging, last opened in June"
+ }
+]

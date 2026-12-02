@@ -1,0 +1,18 @@
+[
+ {
+  "kind": "Money owed to you",
+  "what": "Pulse Gym refund",
+  "amount": "£35",
+  "date": "2026-11-28",
+  "note": "Refund for a double charge, due by 28 Nov.",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "kind": "Price rise",
+  "what": "Phone plan",
+  "amount": "£16 → £18.50",
+  "date": "2027-01-01",
+  "note": "From the January bill.",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ }
+]

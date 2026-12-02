@@ -1,0 +1,609 @@
+<meta name='dash-one-writer'>
+<meta name='dash-form' content='dashboard'>
+<style>
+@font-face{font-family:'KArch';src:url({{FONT_ARCHIVO_400}}) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'KArch';src:url({{FONT_ARCHIVO_500}}) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'KArch';src:url({{FONT_ARCHIVO_800}}) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'KMono';src:url({{FONT_MONO_400}}) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'KMono';src:url({{FONT_MONO_700}}) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'MxOsw';src:url({{FONT_OSWALD_700}}) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'MxCas';src:url({{FONT_CASLON_400}}) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'MxCas';src:url({{FONT_CASLON_700}}) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'MxCas';src:url({{FONT_CASLON_400_ITALIC}}) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+.mx{--con:#CFCAC1;--grid:#bcb6ab;--ink:#121212;--ink2:#3d3a35;--or:#FF4F12;--ork:#A82B00;--card:#EDEAE3;--paper:#FFFEFA;
+ container-type:inline-size;color:var(--ink);font-family:'KArch',var(--font-anthropic-sans),sans-serif;font-size:15px;line-height:1.4;
+ background-color:var(--con);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ padding:18px 14px 24px;display:flex;flex-direction:column;gap:12px}
+.mx ::selection{background:var(--or);color:var(--ink)}
+.mx a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.mx a:focus-visible,.mx summary:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.k-mono{font-family:'KMono',ui-monospace,monospace;font-size:12px;letter-spacing:.01em}
+.k-bar{display:flex;justify-content:space-between;gap:10px}
+.k-hello{font:800 clamp(30px,8.5cqi,56px)/.9 'KArch',sans-serif;letter-spacing:-.045em;margin:2px 0 4px}
+.k-top{position:sticky;top:0;z-index:5;margin:-18px -14px 0;padding:14px 14px 10px;background-color:var(--con);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 var(--ink)}
+.mx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);padding:0 4px}
+.mx-tabs input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.mx-tabs label{text-align:center;padding:11px 0;color:var(--con);font:400 13px 'KMono',monospace;cursor:pointer}
+.mx-tabs input:focus-visible+label{outline:2px solid var(--or);outline-offset:-3px}
+.mx:has(#mx-t1:checked) label[for=mx-t1],.mx:has(#mx-t2:checked) label[for=mx-t2],.mx:has(#mx-t3:checked) label[for=mx-t3],.mx:has(#mx-t4:checked) label[for=mx-t4]{background:var(--or);color:var(--ink);font-weight:700}
+.mx-pane{display:none;flex-direction:column;gap:10px}
+.mx:has(#mx-t1:checked) #mx-p1,.mx:has(#mx-t2:checked) #mx-p2,.mx:has(#mx-t3:checked) #mx-p3,.mx:has(#mx-t4:checked) #mx-p4{display:flex}
+@container (min-width:760px){.mx-wide{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-items:start}.mx-wide>div{display:flex;flex-direction:column;gap:10px}}
+
+.k-ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:8em}
+@container (min-width:760px){.k-ins{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.k-in{padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.k-in:first-child{grid-column:1/-1;background:var(--or);color:var(--ink);padding:16px 14px 12px}
+.k-in.is-dark{background:var(--ink);color:var(--con)}
+.k-in.is-light{background:var(--card);color:var(--ink)}
+.k-in.is-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.k-big{font:800 clamp(28px,8cqi,40px)/.92 'KArch',sans-serif;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+.k-in:first-child .k-big{font-size:clamp(48px,15cqi,84px)}
+.k-in p{margin:0;font-size:13.5px;line-height:1.35} .k-in .k-big{font:800 clamp(21px,5.8cqi,28px)/1.02 'KArch',sans-serif;letter-spacing:-.03em;overflow-wrap:break-word;text-wrap:balance} .k-in:first-child .k-big{font-size:clamp(34px,10cqi,58px);line-height:.95}
+@container (max-width:759px){.k-in:last-child:nth-child(even){grid-column:1/-1}} .k-in .k-go{margin-top:auto;padding-top:4px}
+.k-in .k-go a{text-decoration:none}.k-in .k-go a:hover{text-decoration:underline}
+
+.k-box{background:var(--card);padding:6px 14px 10px;min-width:0}
+.k-box.is-dark{background:var(--ink);color:var(--con)}
+.k-box.is-paper{background:var(--paper)}
+.k-box>h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 22px/1 'KArch',sans-serif;letter-spacing:-.03em;margin:10px 0 6px}
+.k-box>h2 span{font:400 12px 'KMono',monospace;letter-spacing:0}
+.mx-rows{list-style:none;margin:0;padding:0;min-height:2.4em;counter-reset:k}
+.mx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:10px 0;border-top:1px solid currentColor}
+.mx-row:first-child{border-top:0}
+.k-acts{display:flex;flex-direction:column}
+.k-acts .mx-row{grid-template-columns:2.4rem minmax(0,1fr) auto;counter-increment:k}
+.k-tick{grid-row:span 2;align-self:start;width:30px;height:30px;margin-top:-3px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:400 12px 'KMono',monospace;cursor:pointer;padding:0;display:grid;place-items:center}
+.k-tick::before{content:counter(k,decimal-leading-zero)}
+.k-tick:hover{background:var(--paper)}
+.k-tick:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.k-acts .mx-row.is-done{order:1}
+.is-done .k-tick{background:var(--or);border-color:var(--or)}
+.is-done .k-tick::before{content:'✓';font:700 16px 'KArch',sans-serif}
+.is-done .mx-row-t,.is-done .mx-row-s,.is-done .mx-row-d{opacity:.5}
+.is-done .mx-row-t a{text-decoration:line-through;text-decoration-thickness:2px}
+.is-done .mx-tag{display:none}
+.k-tickhint{font:400 11.5px 'KMono',monospace;margin:-2px 0 4px}
+.mx-row-t{font-weight:500;font-size:15px;line-height:1.3}
+.mx-row-t a{text-decoration:none}.mx-row-t a:hover{text-decoration:underline}
+.mx-row-s{font:400 12px 'KMono',monospace;text-align:right;max-width:10rem;padding-top:2px}
+.mx-row-d{grid-column:-3/-1;font-size:13px;line-height:1.4;color:var(--ink2);max-width:64ch}
+.k-box.is-dark .mx-row-d{color:#b9b4aa}
+.k-acts .mx-row-d{grid-column:2/-1}
+.mx-tag{display:inline-block;white-space:nowrap;font:700 11px 'KMono',monospace;padding:1px 6px;margin-left:6px;background:var(--ink);color:var(--con);vertical-align:2px}
+.mx-tag.is-red{background:var(--or);color:var(--ink)}
+.k-box.is-dark .mx-tag{background:var(--con);color:var(--ink)}
+.mx-more{border-top:1px solid currentColor;padding:10px 0 2px;margin-top:2px}
+.mx-more>summary{cursor:pointer;list-style:none;font:400 12.5px 'KMono',monospace;display:flex;justify-content:space-between}
+.mx-more>summary::-webkit-details-marker{display:none}
+.mx-more>summary::after{content:'[ + ]'}
+.mx-more[open]>summary::after{content:'[ - ]'}
+.mx-empty{list-style:none;font-size:14px;padding:8px 0}
+.mx-err{list-style:none;font-size:14px;color:var(--ork);font-weight:500}
+.k-big2{font:800 clamp(44px,13cqi,72px)/.9 'KArch',sans-serif;letter-spacing:-.045em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.k-note{font-size:13px;margin:0 0 6px}
+.mx-scroll{overflow-x:auto}
+.mx-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.mx-table th{text-align:left;font:400 11.5px 'KMono',monospace;padding:6px 10px 6px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.mx-table td{padding:8px 10px 8px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+.mx-table .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx-foot{font:400 11.5px/1.5 'KMono',monospace;color:var(--ink2);margin:2px 0 0;max-width:80ch}
+
+.k-month{background:var(--paper);padding:12px 10px 10px}
+.k-month h3{font:800 26px/1 'KArch',sans-serif;letter-spacing:-.04em;margin:2px 2px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.k-month h3 span{font:400 12px 'KMono',monospace;letter-spacing:0}
+.k-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.k-dow{font:400 11.5px 'KMono',monospace;padding:4px 5px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--card)}
+.k-cell{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);min-height:92px;padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.k-cell.is-out{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--card) 6px 7px)}
+.k-cell.is-past{color:#8d887f}
+.k-dn{font:700 12px 'KMono',monospace;display:flex;justify-content:space-between}
+.k-cell.is-today .k-dn b{background:var(--or);color:var(--ink);padding:0 4px}
+.k-wd{display:none}
+.k-chip{font:500 11.5px/1.2 'KArch',sans-serif;padding:3px 4px;overflow-wrap:anywhere}
+.k-chip a{text-decoration:none}
+.k-chip small{display:block;font:400 11px 'KMono',monospace;margin-top:1px}
+.c-pay{background:var(--or);color:var(--ink)}
+.c-be{background:var(--ink);color:var(--con)}
+.c-ren{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.c-exp{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.c-trip{background:var(--ink);color:var(--or)}
+.k-key{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0}
+.k-key .k-chip{display:inline-block;padding:2px 6px}
+@container (max-width:640px){
+ .k-grid{display:block;border:0}
+ .k-dow,.k-cell.is-out,.k-cell.is-past{display:none}
+ .k-cell{display:grid;grid-template-columns:3.4rem minmax(0,1fr);grid-auto-rows:auto;gap:4px 10px;border:0;border-top:1px solid var(--ink);min-height:0;padding:8px 2px}
+ .k-cell.is-empty{padding:4px 2px;color:#8d887f}
+ .k-dn{display:block;grid-column:1;grid-row:1 / span 3;line-height:1.1;align-self:start} .k-cell>.k-chip{grid-column:2}
+ .k-dn b{font-size:18px}
+ .k-wd{display:block;font-weight:400}
+ .k-chip{font-size:13.5px;padding:5px 8px}
+ .k-chip small{display:inline;margin-left:6px}
+}
+
+.rc{background:var(--paper);color:#121212;font-family:'KMono',ui-monospace,monospace;font-size:13px;line-height:1.45;padding:20px 16px 24px;position:relative}
+.rc::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:10px;background:radial-gradient(circle at 6px -2px,transparent 6px,var(--paper) 6.5px) 0 0/12px 10px repeat-x}
+.rc-top{text-align:center;border-bottom:1.5px dashed #121212;padding-bottom:12px;margin-bottom:12px}
+.rc-top h3{font:700 19px/1.1 'KMono',monospace;letter-spacing:.06em;margin:0 0 4px;text-transform:uppercase}
+.rc-top p{margin:0;font-size:12.5px}
+.rc-month{margin:16px 0 0}
+.rc-month>h4{font:700 13.5px 'KMono',monospace;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;padding:4px 8px;background:#121212;color:var(--paper);display:flex;justify-content:space-between}
+.rc-order{padding:8px 0;border-bottom:1px dashed #8d887f}
+.rc-shop{display:flex;justify-content:space-between;gap:8px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.rc-shop span{font-weight:400;text-transform:none;letter-spacing:0;white-space:nowrap}
+.rc-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:1px 0}
+.rc-line a{color:inherit;text-decoration:none}.rc-line a:hover{text-decoration:underline}
+.rc-amt{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.rc-ret{grid-column:1/-1;font-size:12px;padding-left:14px;font-weight:700;color:var(--ork)}
+.rc-total{display:flex;justify-content:space-between;font-weight:700;margin-top:4px}
+.rc-grand{border-top:3px double #121212;margin-top:16px;padding-top:10px;display:flex;justify-content:space-between;font:700 18px 'KMono',monospace}
+.rc-foot{text-align:center;font-size:12px;color:#5c574d;margin-top:12px}
+.rc-unknown{color:#8a8478}
+
+.np{--np-bg:#F3EFE6;--np-ink:#121212;--np-box:#E7E2D7;--np-rule:rgba(18,18,18,.3);--np-bar:#121212;--np-barfg:#F3EFE6;background:var(--np-bg);color:var(--np-ink);padding:22px 18px 26px;font-family:'MxCas',Georgia,serif}
+.np ::selection{background:var(--np-ink);color:var(--np-bg)}
+.np-mast{text-align:center;border-bottom:3px double var(--np-ink);padding-bottom:10px;margin-bottom:26px}
+.np-mast h2{font:700 clamp(38px,12cqi,72px)/1 'MxOsw',sans-serif;margin:0;letter-spacing:.005em;text-transform:uppercase}
+.np-dateline{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;font:400 12px 'KMono',monospace;margin-top:8px;text-transform:uppercase}
+.np-body{min-height:20em;display:flex;flex-direction:column;gap:40px}
+.np-sec{margin:0}
+.np-sec>h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--np-bar);color:var(--np-barfg);font:700 17px/1.1 'MxOsw',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px;padding:7px 10px 6px}
+.np-sec>h3 span{font:400 11.5px 'KMono',monospace;letter-spacing:0;text-transform:none;white-space:nowrap}
+.np-lead h4{font:700 clamp(28px,8.5cqi,46px)/1 'MxOsw',sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 12px;text-wrap:balance}
+.np-lead p{font-size:16.5px;line-height:1.55;margin:0 0 8px;max-width:60ch}
+.np-cols{display:grid;grid-template-columns:minmax(0,1fr);margin-top:18px;border-top:2px solid var(--np-ink)}
+@container (min-width:560px){.np-cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+@container (min-width:900px){.np-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.np-cols article{padding:14px 0 16px;border-bottom:1px solid var(--np-rule)}
+.np-cols article:last-child{border-bottom:0;padding-bottom:0}
+@container (min-width:560px){.np-cols article:last-child{border-bottom:1px solid var(--np-rule);padding-bottom:16px}}
+.np-cols article h4{font:700 19px/1.2 'MxCas',serif;margin:0 0 6px;text-wrap:balance}
+.np-cols article p{font-size:15px;line-height:1.5;margin:0;max-width:60ch}
+.np-src{display:block;font:400 11.5px 'KMono',monospace;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-box{background:var(--np-box);padding:16px 14px 10px;margin-top:44px}
+.np-box h3{font:700 22px/1.1 'MxOsw',sans-serif;text-transform:uppercase;margin:0 0 8px}
+.np-box p{font-size:14.5px;line-height:1.45;margin:0 0 12px}
+.np-table{width:100%;border-collapse:collapse;font-size:14px}
+.np-table td,.np-table th{border-top:1px solid var(--np-ink);padding:7px 8px 7px 0;text-align:left;vertical-align:top}
+.np-table th{font:400 11.5px 'KMono',monospace;text-transform:uppercase}
+.np-table .r{text-align:right;font-variant-numeric:tabular-nums}
+@container (max-width:559px){.np-table thead{display:none}.np-table,.np-table tbody{display:block}.np-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border-top:1px solid var(--np-ink);padding:9px 0}.np-table td{border:0;padding:0}.np-table td:first-child{font-weight:700}.np-table td.r{font:400 13px 'KMono',monospace}.np-table td.r::after{content:' emails'}.np-table td:nth-child(3){grid-column:1/-1;font-size:13.5px;font-style:italic}}
+.np-cl{list-style:none;margin:0;padding:0;min-height:2.4em}
+.np-cl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border-top:1px solid var(--np-ink);padding:9px 0;font-size:14.5px}
+.np-cl-row b{font-weight:700}
+.np-cl-n{font:400 13px 'KMono',monospace;white-space:nowrap}
+.np-cl-row i{grid-column:1/-1;font-size:13.5px}
+.k-labs{min-height:4em}
+.k-lab{border-top:1px solid var(--ink);padding:10px 0}
+.k-lab:first-child{border-top:0}
+.k-lab>summary,.k-lab>.k-lab-s{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:2px 10px;align-items:start;list-style:none}
+.k-lab>summary{cursor:pointer}
+.k-lab>summary::-webkit-details-marker{display:none}
+.k-lab>summary::after{content:'[ + ]';font:400 12px 'KMono',monospace;padding-top:2px;grid-column:3;grid-row:1;white-space:nowrap}
+.k-lab[open]>summary::after{content:'[ - ]'}
+.k-lab-n{font:800 30px/.9 'KArch',sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;grid-row:span 2}
+.k-lab-n.is-zero{color:#8d887f}
+.k-lab-name{font:700 12px 'KMono',monospace;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px;min-width:0}
+.k-lab-name i{display:block;height:6px;background:var(--ink);flex:0 0 auto}
+.k-lab.is-hot .k-lab-name i{background:var(--or)}
+.k-lab-h{grid-column:2/-1;font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.k-lab-hot{white-space:nowrap;flex:0 0 auto;font:700 10.5px 'KMono',monospace;background:var(--or);color:var(--ink);padding:1px 5px;text-transform:none;letter-spacing:0}
+.k-lab ul{list-style:none;margin:8px 0 0 calc(3.4rem + 10px);padding:0}
+.k-lab li{padding:5px 0;border-top:1px dashed #8d887f;font-size:14px}
+.k-lab li a{text-decoration:none}.k-lab li a:hover{text-decoration:underline}
+.k-lab li a::after{content:' →';font-family:'KMono',monospace}
+</style>
+<div class='mx'>
+ <div class='k-top'>
+  <div class='k-bar k-mono'><span>[ pimp my inbox ]</span><span data-draw='today' data-source='actions'>—</span></div>
+  <h1 class='k-hello'>Hello, {{FIRST_NAME}}</h1>
+
+  <div class='mx-tabs' role='radiogroup' aria-label='Sections'>
+    <input type='radio' name='mx-tab' id='mx-t1' checked><label for='mx-t1'>today</label>
+    <input type='radio' name='mx-tab' id='mx-t2'><label for='mx-t2'>calendar</label>
+    <input type='radio' name='mx-tab' id='mx-t3'><label for='mx-t3'>news</label>
+    <input type='radio' name='mx-tab' id='mx-t4'><label for='mx-t4'>money</label>
+  </div>
+ </div>
+
+  <!-- TODAY -->
+  <div class='mx-pane' id='mx-p1'>
+    <div class='k-ins' data-draw='insights' data-source='insights'></div>
+    <section class='k-box' aria-labelledby='k-do'>
+      <h2 id='k-do'>To do <span data-draw='urgentCount' data-source='summary' data-field='urgent' data-row='0'>—</span></h2>
+      <p class='k-tickhint'>Tap the number when it's done. Ticks save to your account.</p>
+      <ul class='mx-rows k-acts' data-draw='needsNow' data-source='actions'></ul>
+      <details class='mx-more'><summary><span data-draw='laterCount' data-source='summary' data-field='later' data-row='0'>—</span></summary>
+        <ul class='mx-rows k-acts' data-draw='needsLater' data-source='actions'></ul></details>
+    </section>
+    <section class='k-box' aria-labelledby='k-labh'>
+      <h2 id='k-labh'>Labels this week <span>7 days</span></h2>
+      <div class='k-labs' data-draw='labels' data-source='labels'></div>
+    </section>
+    <section class='k-box' aria-labelledby='k-also'>
+      <h2 id='k-also'>Also in your inbox</h2>
+      <ul class='mx-rows' data-draw='news' data-source='info'></ul>
+      <details class='mx-more'><summary><span>Account alerts</span></summary>
+        <ul class='mx-rows' data-draw='security' data-source='security'></ul></details>
+    </section>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class='mx-pane' id='mx-p2'>
+    <div class='k-month' data-draw='calendar' data-source='upcoming'></div>
+    <div class='k-key'><span class='k-chip c-be'>be there</span><span class='k-chip c-pay'>money out</span><span class='k-chip c-ren'>renewal</span><span class='k-chip c-exp'>expiry or delivery</span><span class='k-chip c-trip'>trip</span></div>
+    <div class='mx-wide'>
+      <div>
+        <section class='k-box is-dark' aria-labelledby='k-trips'>
+          <h2 id='k-trips'>Bookings</h2>
+          <ul class='mx-rows' data-draw='travel' data-source='travel'></ul>
+        </section>
+        <section class='k-box' aria-labelledby='k-parcels'>
+          <h2 id='k-parcels'>Parcels</h2>
+          <ul class='mx-rows' data-draw='parcels' data-source='deliveries'></ul>
+        </section>
+      </div>
+      <div>
+        <section class='k-box' aria-labelledby='k-ev'>
+          <h2 id='k-ev'>Might interest you</h2>
+          <ul class='mx-rows' data-draw='interest' data-source='events'></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <div class='mx-pane' id='mx-p3'>
+    <article class='np'>
+      <header class='np-mast'><h2>The {{FIRST_NAME}} Times</h2>
+        <div class='np-dateline'><span data-draw='npDate' data-source='newsletters'>—</span><span>inbox edition</span><span data-draw='npCount' data-source='newsletters'>—</span></div></header>
+      <div class='np-body' data-draw='newsTopics' data-source='newsletters'></div>
+      <section class='np-box' aria-labelledby='np-cl'>
+        <h3 id='np-cl'>Classifieds: who shouts loudest</h3>
+        <p><span data-source='stats' data-field='value' data-where='metric=Marketing emails in the last 30 days' data-draw='promoCount'>—</span> marketing emails in the last 30 days. Nothing here unsubscribes you.</p>
+        <ul class='np-cl' data-draw='unsub' data-source='unsubscribe'></ul>
+      </section>
+    </article>
+  </div>
+
+  <!-- MONEY -->
+  <div class='mx-pane' id='mx-p4'>
+    <div class='mx-wide'>
+      <div>
+        <div class='rc' data-draw='receipt' data-source='spending'></div>
+      </div>
+      <div>
+        <section class='k-box is-dark' aria-labelledby='k-ret'>
+          <h2 id='k-ret'>Still returnable <span>last day</span></h2>
+          <ul class='mx-rows' data-draw='returns' data-source='spending'></ul>
+        </section>
+        <section class='k-box' aria-labelledby='k-bills'>
+          <h2 id='k-bills'>Regular costs <span data-draw='subsTotal' data-source='summary' data-field='subs' data-row='0'>—</span></h2>
+          <p class='k-big2' data-draw='monthly' data-source='summary' data-field='monthly' data-row='0'>—</p>
+          <p class='k-note'>a month, from the bills and subscriptions in your email</p>
+          <ul class='mx-rows' data-draw='subsNext' data-source='subscriptions'></ul>
+          <details class='mx-more'><summary><span>Every subscription and bill</span></summary>
+            <div class='mx-scroll'>
+              <table class='mx-table' data-source='subscriptions' data-row-key='name'>
+                <thead><tr><th data-field='name'>name</th><th data-field='amount' class='r'>cost</th><th data-field='cadence'>how often</th><th data-field='via'>paid by</th><th data-field='status'>status</th></tr></thead>
+                <tbody data-draw='subsTable'></tbody>
+              </table>
+            </div></details>
+        </section>
+        <section class='k-box' aria-labelledby='k-changes'>
+          <h2 id='k-changes'>Money back and price changes</h2>
+          <ul class='mx-rows' data-draw='moneyChanges' data-source='money'></ul>
+        </section>
+        <section class='k-box' aria-labelledby='k-check'>
+          <h2 id='k-check'>Worth checking</h2>
+          <ul class='mx-rows' data-draw='subsCheck' data-source='subscriptions'></ul>
+        </section>
+      </div>
+    </div>
+    <p class='mx-foot'>The receipt lists purchases that sent an email, so tapping your card in a shop won't appear. Subscriptions sit under Regular costs. Return dates marked est. use the shop's usual policy (Amazon 30 days, John Lewis 35 days, otherwise the 14 days UK law gives you).</p>
+  </div>
+
+  <p class='mx-foot'>Claude reads your Gmail every Sunday evening and rewrites this page. Amounts and dates come from the emails. Anything marked Estimate is worked out, not stated. Nothing here changes your email.</p>
+</div>
+
+<script>
+window.mx = {
+  parse: (s) => (s ? d3.utcParse('%Y-%m-%d')(String(s).slice(0, 10)) : null),
+  today: () => { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); },
+  days: (s) => { const d = window.mx.parse(s); return d ? Math.round((d - window.mx.today()) / 864e5) : null; },
+  iso: (t) => d3.utcFormat('%Y-%m-%d')(new Date(t)),
+  fmt: (s, f) => { const d = window.mx.parse(s); if (d) return d3.utcFormat(f || '%-d %b')(d); const m = s && d3.utcParse('%Y-%m')(s); return m ? d3.utcFormat('%b %Y')(m) : (s || ''); },
+  money: (v) => '£' + d3.format(',.2f')(v),
+  round: (v) => '£' + d3.format(',.0f')(v),
+  el: (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; },
+  link: (url, text) => {
+    if (typeof url === 'string' && (url.startsWith('https://') || url.startsWith('http://'))) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; return a; }
+    return document.createTextNode(text);
+  },
+  bad: (el, src, kind) => {
+    const st = dash.data(src).status;
+    if (st === 'ok') return false;
+    el.classList.toggle('dash-skeleton', st === 'loading');
+    if (kind === 'text') { el.textContent = '—'; return true; }
+    if (st === 'error') {
+      if (kind === 'tr') { const tr = document.createElement('tr'); const td = window.mx.el('td', 'mx-err', 'This didn’t load.'); td.colSpan = 6; tr.append(td); el.replaceChildren(tr); }
+      else el.replaceChildren(window.mx.el(kind === 'div' ? 'p' : 'li', 'mx-err', 'This didn’t load.'));
+    } else el.replaceChildren();
+    return true;
+  },
+  done: (el) => el.classList.remove('dash-skeleton'),
+  row: (r) => {
+    const li = window.mx.el('li', 'mx-row');
+    const t = window.mx.el('div', 'mx-row-t'); t.append(window.mx.link(r.link, r.title));
+    if (r.tag) t.append(window.mx.el('span', 'mx-tag' + (r.red ? ' is-red' : ''), r.tag));
+    li.append(t, window.mx.el('div', 'mx-row-s', r.side || ''));
+    if (r.detail) li.append(window.mx.el('div', 'mx-row-d', r.detail));
+    return li;
+  },
+  isDate: (s) => typeof s === 'string' && s.length === 10 && !isNaN(Date.parse(s)),
+  empty: (text) => window.mx.el('li', 'mx-empty', text)
+};
+const mxSym = { GBP: '£', EUR: '€', USD: '$' };
+const mxCost = (r) => (typeof r.amount === 'number' ? (mxSym[r.currency] || '') + d3.format(',.2f')(r.amount) : 'Price not read');
+
+dash.calc('summary', {
+  title: 'Headline numbers',
+  description: 'Counts of action items by priority, number of subscriptions, and the sum of known monthly costs in pounds.',
+  inputs: ['actions', 'subscriptions'],
+  fn: (actions, subscriptions) => {
+    const monthly = subscriptions.filter((s) => s.status === 'Active' && s.cadence === 'Monthly' && typeof s.amount === 'number').reduce((a, s) => a + s.amount, 0);
+    return [{
+      urgent: actions.filter((a) => a.priority === 'Urgent').length,
+      later: actions.filter((a) => a.priority !== 'Urgent' && a.priority !== 'This week').length,
+      subs: subscriptions.length,
+      monthly: Math.round(monthly * 100) / 100
+    }];
+  }
+});
+dash.calc('spendByCategory', {
+  title: 'Spending by category',
+  description: 'Sum of item costs in pounds per category, from the spending dataset. Items in euros or dollars, and items with no known price, are left out of the totals.',
+  inputs: ['spending'],
+  fn: (spending) => {
+    const gbp = spending.filter((r) => r.currency === 'GBP' && typeof r.amount === 'number');
+    return d3.rollups(gbp, (v) => ({ total: Math.round(d3.sum(v, (r) => r.amount) * 100) / 100, items: v.length }), (r) => r.category)
+      .map(([category, v]) => ({ category, total: v.total, items: v.items }))
+      .sort((a, b) => d3.descending(a.total, b.total));
+  }
+});
+
+const mxText = (src, fn) => (el) => { if (window.mx.bad(el, src, 'text')) return; window.mx.done(el); el.textContent = fn(dash.data(src).data); };
+
+dash.draw('today', mxText('actions', () => d3.utcFormat('%a %-d %b %Y')(new Date(window.mx.today())).toLowerCase()));
+dash.draw('urgentCount', mxText('summary', (d) => d[0].urgent + ' urgent'));
+dash.draw('laterCount', mxText('summary', (d) => d[0].later + ' more, when you have time'));
+dash.draw('subsTotal', mxText('summary', (d) => d[0].subs + ' in total'));
+dash.draw('monthly', mxText('summary', (d) => window.mx.money(d[0].monthly)));
+dash.draw('promoCount', mxText('stats', (d) => { const r = d.find((x) => x.metric === 'Marketing emails in the last 30 days'); return r ? d3.format(',')(r.value) : '—'; }));
+
+const mxTick = { done: {}, ref: null, ready: false };
+const mxPaint = () => { for (const li of document.querySelectorAll('.mx-row[data-tick]')) { const on = !!mxTick.done[li.dataset.tick]; li.classList.toggle('is-done', on); const b = li.querySelector('.k-tick'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.hidden = !mxTick.ready; } } };
+(async () => { try { const db = await claude.use('db'); const user = await claude.use('user'); if (!db || !user) return; const uid = await user.id(); if (!uid) return; mxTick.ref = db.doc('data/users/' + uid + '/ticks'); mxTick.ref.onSnapshot((s) => { const d = s.exists ? s.data() : null; mxTick.done = Object.assign({}, (d && d.done) || {}); mxTick.ready = true; mxPaint(); }, () => {}); } catch (e) { } })();
+let mxSaving = Promise.resolve();
+const mxToggle = (id) => { if (!mxTick.ref) return; const next = Object.assign({}, mxTick.done); if (next[id]) delete next[id]; else next[id] = new Date().toISOString(); mxTick.done = next; mxPaint(); mxSaving = mxSaving.then(() => mxTick.ref.set({ done: next })).catch(() => {}); };
+const mxAction = (a) => { const li = window.mx.row({ title: a.item, link: a.link, detail: a.detail, tag: a.priority === 'Urgent' ? 'urgent' : null, red: true, side: a.due }); const key = String(a.id || a.item); li.dataset.tick = key; const b = window.mx.el('button', 'k-tick'); b.type = 'button'; b.setAttribute('aria-label', 'Mark done: ' + a.item); b.hidden = !mxTick.ready; b.addEventListener('click', () => mxToggle(key)); li.prepend(b); const on = !!mxTick.done[key]; li.classList.toggle('is-done', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); return li; };
+dash.draw('needsNow', (el) => {
+  if (window.mx.bad(el, 'actions')) return;
+  window.mx.done(el);
+  const rows = dash.data('actions').data.filter((a) => a.priority === 'Urgent' || a.priority === 'This week').sort((a, b) => (a.priority === 'Urgent' ? 0 : 1) - (b.priority === 'Urgent' ? 0 : 1));
+  el.replaceChildren(...(rows.length ? rows.map(mxAction) : [window.mx.empty('Nothing needs you this week.')]));
+});
+dash.draw('needsLater', (el) => {
+  if (window.mx.bad(el, 'actions')) return;
+  window.mx.done(el);
+  const rows = dash.data('actions').data.filter((a) => a.priority !== 'Urgent' && a.priority !== 'This week');
+  el.replaceChildren(...(rows.length ? rows.map(mxAction) : [window.mx.empty('Nothing else waiting.')]));
+});
+
+const mxKind = { Appointment: 'is-pk', Event: 'is-pk', Payment: 'is-yl', Renewal: 'is-bl', Expiry: 'is-ol', Delivery: 'is-ol' };
+dash.draw('travel', (el) => {
+  if (window.mx.bad(el, 'travel')) return;
+  window.mx.done(el);
+  const rows = dash.data('travel').data.filter((t) => (window.mx.days((t.end || t.start).slice(0, 10)) ?? 0) >= 0).sort((a, b) => d3.ascending(a.start, b.start));
+  el.replaceChildren(...(rows.length ? rows.map((t) => {
+    const d = window.mx.days(t.start);
+    const time = t.start.length > 10 ? ', ' + t.start.slice(11, 16) : '';
+    return window.mx.row({ title: t.what, link: t.link, tag: d != null ? 'in ' + d + ' days' : null,
+      detail: [t.detail, t.ref ? 'Ref ' + t.ref : null].filter(Boolean).join(' · '),
+      side: window.mx.fmt(t.start, '%-d %b %Y') + time });
+  }) : [window.mx.empty('No trips booked.')]));
+});
+const mxEvent = (e) => window.mx.row({ title: e.what, link: e.link, detail: e.note || null, side: e.when });
+dash.draw('interest', (el) => {
+  if (window.mx.bad(el, 'events')) return;
+  window.mx.done(el);
+  const rows = dash.data('events').data.filter((e) => e.status !== 'Booked');
+  el.replaceChildren(...(rows.length ? rows.map(mxEvent) : [window.mx.empty('Nothing new this week.')]));
+});
+dash.draw('parcels', (el) => {
+  if (window.mx.bad(el, 'deliveries')) return;
+  window.mx.done(el);
+  const rows = dash.data('deliveries').data.slice().sort((a, b) => d3.descending(a.date, b.date));
+  el.replaceChildren(...(rows.length ? rows.map((p) => window.mx.row({ title: p.what, link: p.link, detail: p.carrier + ' · ' + p.status, side: window.mx.fmt(p.date) })) : [window.mx.empty('No recent parcels.')]));
+});
+dash.draw('security', (el) => {
+  if (window.mx.bad(el, 'security')) return;
+  window.mx.done(el);
+  const rows = dash.data('security').data;
+  el.replaceChildren(...(rows.length ? rows.map((s) => window.mx.row({ title: s.what, link: s.link, detail: s.note, side: window.mx.fmt(s.date) })) : [window.mx.empty('No alerts.')]));
+});
+dash.draw('news', (el) => {
+  if (window.mx.bad(el, 'info')) return;
+  window.mx.done(el);
+  el.replaceChildren(...dash.data('info').data.map((i) => window.mx.row({ title: i.item, link: i.link, detail: i.detail })));
+});
+
+dash.draw('npDate', mxText('newsletters', (d) => { const ds = d.map((r) => r.date).sort(); return ds.length ? window.mx.fmt(ds[ds.length - 1], '%-d %b %Y') : ''; }));
+dash.draw('npCount', mxText('newsletters', (d) => d.length + ' stories'));
+dash.draw('newsTopics', (el) => {
+  if (window.mx.bad(el, 'newsletters', 'div')) return;
+  window.mx.done(el);
+  const rows = dash.data('newsletters').data;
+  if (!rows.length) { el.replaceChildren(window.mx.el('p', '', 'No newsletters this week.')); return; }
+  el.replaceChildren(...d3.groups(rows, (r) => r.topic).map(([topic, items]) => {
+    const sec = window.mx.el('section', 'np-sec');
+    const h = window.mx.el('h3', '', topic); h.append(window.mx.el('span', '', items.length + (items.length === 1 ? ' story' : ' stories')));
+    sec.append(h);
+    const sorted = items.slice().sort((a, b) => d3.descending(a.date, b.date));
+    const src = (r) => { const s = window.mx.el('span', 'np-src'); s.append(window.mx.link(r.link, r.source), document.createTextNode(' · ' + window.mx.fmt(r.date))); return s; };
+    const lead = window.mx.el('div', 'np-lead');
+    lead.append(window.mx.el('h4', '', sorted[0].headline || sorted[0].source), window.mx.el('p', '', sorted[0].point), src(sorted[0]));
+    sec.append(lead);
+    if (sorted.length > 1) {
+      const cols = window.mx.el('div', 'np-cols');
+      for (const r of sorted.slice(1)) {
+        const a = window.mx.el('article');
+        a.append(window.mx.el('h4', '', r.headline || r.source), window.mx.el('p', '', r.point), src(r));
+        cols.append(a);
+      }
+      sec.append(cols);
+    }
+    return sec;
+  }));
+});
+dash.draw('unsub', (el) => { if (window.mx.bad(el, 'unsubscribe')) return; window.mx.done(el); const rows = dash.data('unsubscribe').data.slice().sort((a, b) => d3.descending(+a.emails, +b.emails)); el.replaceChildren(...(rows.length ? rows.map((r) => { const li = window.mx.el('li', 'np-cl-row'); li.append(window.mx.el('b', '', r.sender), window.mx.el('span', 'np-cl-n', r.emails + ' emails')); if (r.note) li.append(window.mx.el('i', '', r.note)); return li; }) : [window.mx.empty('No busy marketing senders this month.')])); });
+dash.draw('returns', (el) => {
+  if (window.mx.bad(el, 'spending')) return;
+  window.mx.done(el);
+  const rows = dash.data('spending').data.filter((r) => window.mx.isDate(r.return_by) && window.mx.days(r.return_by) >= 0).sort((a, b) => d3.ascending(a.return_by, b.return_by));
+  el.replaceChildren(...(rows.length ? rows.map((r) => {
+    const d = window.mx.days(r.return_by);
+    return window.mx.row({ title: r.item, link: r.link, tag: d <= 7 ? 'Soon' : null, red: true,
+      detail: r.shop + ' · ' + mxCost(r) + (r.note ? ' · ' + r.note : ''),
+      side: window.mx.fmt(r.return_by) + ' · ' + (d === 0 ? 'today' : d + ' days') });
+  }) : [window.mx.empty('Nothing left inside a return window.')]));
+});
+dash.draw('subsNext', (el) => {
+  if (window.mx.bad(el, 'subscriptions')) return;
+  window.mx.done(el);
+  const rows = dash.data('subscriptions').data.filter((s) => s.status === 'Active' && (window.mx.days(s.next) ?? -1) >= 0).sort((a, b) => d3.ascending(a.next, b.next)).slice(0, 8);
+  el.replaceChildren(...(rows.length ? rows.map((s) => window.mx.row({ title: s.name, detail: [window.mx.fmt(s.next, '%a %-d %b'), s.via, s.note].filter(Boolean).join(' · '), side: typeof s.amount === 'number' ? window.mx.money(s.amount) : '—' })) : [window.mx.empty('No charges coming up.')]));
+});
+dash.draw('subsCheck', (el) => {
+  if (window.mx.bad(el, 'subscriptions')) return;
+  window.mx.done(el);
+  const rows = dash.data('subscriptions').data.filter((s) => s.status === 'Check');
+  el.replaceChildren(...(rows.length ? rows.map((s) => window.mx.row({ title: s.name, detail: s.note, side: typeof s.amount === 'number' ? window.mx.money(s.amount) : '' })) : [window.mx.empty('Nothing to check.')]));
+});
+dash.draw('subsTable', (tb) => {
+  if (window.mx.bad(tb, 'subscriptions', 'tr')) return;
+  const rows = dash.data('subscriptions').data.slice().sort((a, b) => d3.ascending(a.status === 'Check', b.status === 'Check') || d3.descending(a.amount ?? -1, b.amount ?? -1));
+  tb.replaceChildren(...rows.map((s) => {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(s.name);
+    tr.append(window.mx.el('td', '', s.name), window.mx.el('td', 'r', typeof s.amount === 'number' ? window.mx.money(s.amount) : '—'), window.mx.el('td', '', s.cadence || ''), window.mx.el('td', '', s.via || ''), window.mx.el('td', '', s.status));
+    return tr;
+  }));
+});
+dash.draw('moneyChanges', (el) => {
+  if (window.mx.bad(el, 'money')) return;
+  window.mx.done(el);
+  const rows = dash.data('money').data;
+  el.replaceChildren(...(rows.length ? rows.map((m) => window.mx.row({ title: m.what, link: m.link, tag: m.kind, red: m.kind === 'Money owed to you' || m.kind === 'Charged after cancelling', detail: m.note, side: [m.amount, window.mx.fmt(m.date)].filter(Boolean).join(' · ') })) : [window.mx.empty('Nothing owed to you and no price changes spotted.')]));
+});
+
+const mxKindCls = (k) => ({ Appointment: 'is-pk', Event: 'is-pk', Payment: 'is-yl', Renewal: 'is-bl', Expiry: 'is-ol', Delivery: 'is-ol', Trip: 'is-gr' }[k] || 'is-wh');
+const mxAllDates = () => {
+  const out = [];
+  const up = dash.data('upcoming');
+  if (up.status === 'ok') for (const u of up.data) out.push({ date: u.date, what: u.what, kind: u.kind, amount: u.amount, note: u.note, link: u.link });
+  const tr = dash.data('travel');
+  if (tr.status === 'ok') for (const t of tr.data) out.push({ date: t.start.slice(0, 10), what: t.what, kind: 'Trip', amount: '', note: [t.start.length > 10 ? t.start.slice(11, 16) : null, t.detail, t.ref ? 'Ref ' + t.ref : null].filter(Boolean).join(' · '), link: t.link });
+  return out.filter((d) => window.mx.isDate(d.date)).sort((a, b) => d3.ascending(a.date, b.date));
+};
+dash.draw('receipt', (el) => {
+  if (window.mx.bad(el, 'spending', 'div')) return;
+  window.mx.done(el);
+  const rows = dash.data('spending').data.filter((r) => r.category !== 'Subscriptions').sort((a, b) => d3.descending(a.date, b.date));
+  const sumBy = (rs) => { const o = {}; for (const r of rs) if (typeof r.amount === 'number') o[r.currency] = (o[r.currency] || 0) + r.amount; return o; };
+  const fmtSums = (o) => Object.keys(o).length ? Object.entries(o).sort((a, b) => (a[0] === 'GBP' ? -1 : b[0] === 'GBP' ? 1 : 0)).map(([c, v]) => (mxSym[c] || '') + d3.format(',.2f')(v)).join(' + ') : '—';
+  const top = window.mx.el('div', 'rc-top');
+  const ds = rows.map((r) => r.date).sort();
+  top.append(window.mx.el('h3', '', 'Everything you bought'), window.mx.el('p', '', ds.length ? window.mx.fmt(ds[0], '%-d %b %Y') + ' to ' + window.mx.fmt(ds[ds.length - 1], '%-d %b %Y') + ' · ' + rows.length + ' items' : 'No purchases yet'));
+  const out = [top];
+  for (const [m, mrows] of d3.groups(rows, (r) => r.date.slice(0, 7))) {
+    const sec = window.mx.el('section', 'rc-month');
+    const h = window.mx.el('h4'); h.append(window.mx.el('span', '', d3.utcFormat('%B %Y')(d3.utcParse('%Y-%m')(m))), window.mx.el('span', '', fmtSums(sumBy(mrows))));
+    sec.append(h);
+    for (const [, orows] of d3.groups(mrows, (r) => r.date + '|' + r.shop)) {
+      const o = window.mx.el('div', 'rc-order');
+      const sh = window.mx.el('div', 'rc-shop'); sh.append(window.mx.el('div', '', orows[0].shop), window.mx.el('span', '', window.mx.fmt(orows[0].date, '%a %-d %b')));
+      o.append(sh);
+      for (const r of orows) {
+        const l = window.mx.el('div', 'rc-line');
+        const nm = window.mx.el('div'); nm.append(window.mx.link(r.link, (r.qty > 1 ? r.qty + ' × ' : '') + r.item));
+        l.append(nm, window.mx.el('div', 'rc-amt' + (typeof r.amount === 'number' ? '' : ' rc-unknown'), typeof r.amount === 'number' ? mxCost(r) : 'no price'));
+        if (window.mx.isDate(r.return_by) && window.mx.days(r.return_by) >= 0) l.append(window.mx.el('div', 'rc-ret', 'Return by ' + window.mx.fmt(r.return_by, '%-d %b') + (r.status === 'Estimate' ? ' (est.)' : '') + ' · ' + window.mx.days(r.return_by) + ' days left'));
+        o.append(l);
+      }
+      if (orows.length > 1) { const tt = window.mx.el('div', 'rc-total'); tt.append(window.mx.el('span', '', 'Subtotal'), window.mx.el('span', '', fmtSums(sumBy(orows)))); o.append(tt); }
+      sec.append(o);
+    }
+    out.push(sec);
+  }
+  const g = window.mx.el('div', 'rc-grand'); g.append(window.mx.el('span', '', 'TOTAL'), window.mx.el('span', '', fmtSums(sumBy(rows))));
+  const unknown = rows.filter((r) => typeof r.amount !== 'number').length;
+  out.push(g, window.mx.el('p', 'rc-foot', unknown ? unknown + (unknown === 1 ? ' item has' : ' items have') + ' no price in the email, so the real total is a little higher.' : 'Every item has a price.'));
+  el.replaceChildren(...out);
+});
+
+const kCls = (k) => ({ Appointment: 'c-be', Event: 'c-be', Payment: 'c-pay', Renewal: 'c-ren', Expiry: 'c-exp', Delivery: 'c-exp', Trip: 'c-trip' }[k] || 'c-exp');
+dash.draw('insights', (el) => {
+  if (window.mx.bad(el, 'insights', 'div')) return;
+  window.mx.done(el);
+  const rows = dash.data('insights').data;
+  if (!rows.length) { el.replaceChildren(window.mx.el('p', 'mx-empty', 'Nothing stands out this week.')); return; }
+  const look = ['', 'is-dark', 'is-light', 'is-dark', 'is-line', 'is-light', 'is-dark', 'is-line'];
+  el.replaceChildren(...rows.map((r, i) => {
+    const b = window.mx.el('article', 'k-in ' + (look[i % look.length] || ''));
+    b.append(window.mx.el('p', 'k-big', r.big), window.mx.el('p', '', r.text));
+    if (r.link) { const g = window.mx.el('p', 'k-go k-mono'); g.append(window.mx.link(r.link, 'open email →')); b.append(g); }
+    return b;
+  }));
+});
+dash.draw('calendar', (el) => {
+  if (window.mx.bad(el, 'upcoming', 'div')) return;
+  window.mx.done(el);
+  const all = mxAllDates();
+  const t0 = new Date(window.mx.today());
+  const parts = [];
+  for (let k = 0; k < 2; k++) {
+    const first = new Date(Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth() + k, 1));
+    const ndays = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    const lead = (first.getUTCDay() + 6) % 7;
+    const wrap = window.mx.el('section'); if (k) wrap.style.marginTop = '16px';
+    const mk = (s) => s.slice(0, 7);
+    const count = all.filter((x) => mk(x.date) === window.mx.iso(first.getTime()).slice(0, 7)).length;
+    const h = window.mx.el('h3', '', d3.utcFormat('%B %Y')(first)); h.append(window.mx.el('span', '', count + (count === 1 ? ' thing' : ' things')));
+    wrap.append(h);
+    const g = window.mx.el('div', 'k-grid');
+    for (const d of ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']) g.append(window.mx.el('div', 'k-dow', d));
+    for (let i = 0; i < lead; i++) g.append(window.mx.el('div', 'k-cell is-out'));
+    for (let n = 1; n <= ndays; n++) {
+      const ts = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), n);
+      const iso = window.mx.iso(ts);
+      const dd = window.mx.days(iso);
+      const hits = all.filter((x) => x.date === iso);
+      const c = window.mx.el('div', 'k-cell' + (dd === 0 ? ' is-today' : dd < 0 ? ' is-past' : '') + (hits.length ? '' : ' is-empty'));
+      const dn = window.mx.el('div', 'k-dn'); dn.append(window.mx.el('b', '', String(n)), window.mx.el('span', 'k-wd', d3.utcFormat('%a')(new Date(ts)).toLowerCase()));
+      c.append(dn);
+      for (const r of hits) {
+        const ch = window.mx.el('div', 'k-chip ' + kCls(r.kind));
+        ch.append(window.mx.link(r.link, r.what));
+        if (r.amount) ch.append(window.mx.el('small', '', r.amount));
+        c.append(ch);
+      }
+      g.append(c);
+    }
+    wrap.append(g);
+    parts.push(wrap);
+  }
+  el.replaceChildren(...parts);
+});
+dash.draw('labels', (el) => { if (window.mx.bad(el, 'labels', 'div')) return; window.mx.done(el); const rows = dash.data('labels').data.slice().sort((a, b) => d3.ascending(+a.order, +b.order)); if (!rows.length) { el.replaceChildren(window.mx.el('p', 'mx-empty', 'No label activity this week.')); return; } const max = d3.max(rows, (r) => +r.new) || 1; el.replaceChildren(...rows.map((r) => { const items = Array.isArray(r.items) ? r.items : []; const box = window.mx.el(items.length ? 'details' : 'div', 'k-lab' + (r.hot ? ' is-hot' : '')); const s = window.mx.el(items.length ? 'summary' : 'div', items.length ? '' : 'k-lab-s'); const n = +r.new || 0; s.append(window.mx.el('div', 'k-lab-n' + (n ? '' : ' is-zero'), String(n))); const nm = window.mx.el('div', 'k-lab-name'); const bar = window.mx.el('i'); bar.style.width = Math.max(6, Math.round(64 * Math.sqrt(n / max))) + 'px'; if (!n) bar.style.opacity = '.25'; nm.append(bar, window.mx.el('span', '', r.label)); if (r.hot) nm.append(window.mx.el('span', 'k-lab-hot', 'needs you')); s.append(nm); if (!items.length) s.append(window.mx.el('span')); s.append(window.mx.el('div', 'k-lab-h', r.headline || '')); box.append(s); if (items.length) { const ul = window.mx.el('ul'); for (const it of items) { const li = window.mx.el('li'); li.append(window.mx.link(it.link, it.text)); ul.append(li); } box.append(ul); } return box; })); });
+</script>

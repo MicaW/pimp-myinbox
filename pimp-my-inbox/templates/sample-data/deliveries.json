@@ -1,0 +1,16 @@
+[
+ {
+  "what": "Northside boots",
+  "carrier": "Royal Mail",
+  "status": "Delivered",
+  "date": "2026-11-29",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "what": "Desk lamp",
+  "carrier": "DPD",
+  "status": "Out for delivery",
+  "date": "2026-12-02",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ }
+]

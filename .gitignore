@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+preview.html
+shots/
+data/
+fonts.json
+page_one.txt
+.DS_Store

@@ -1,0 +1,82 @@
+[
+ {
+  "order": 0,
+  "label": "Needs Action",
+  "new": 2,
+  "hot": true,
+  "headline": "A council tax bill to check and a vet reminder for Biscuit.",
+  "items": [
+   {
+    "text": "Revised council tax bill",
+    "link": "https://mail.google.com/mail/u/0/#inbox"
+   },
+   {
+    "text": "Biscuit's booster is due",
+    "link": "https://mail.google.com/mail/u/0/#inbox"
+   }
+  ]
+ },
+ {
+  "order": 1,
+  "label": "Friends & Family",
+  "new": 1,
+  "hot": true,
+  "headline": "Jo is still waiting to hear about the cabin weekend.",
+  "items": [
+   {
+    "text": "Jo: cabin weekend?",
+    "link": "https://mail.google.com/mail/u/0/#inbox"
+   }
+  ]
+ },
+ {
+  "order": 2,
+  "label": "Bills & Receipts",
+  "new": 5,
+  "hot": false,
+  "headline": "Energy bill, phone bill and three subscription receipts.",
+  "items": [
+   {
+    "text": "Your energy bill is ready",
+    "link": "https://mail.google.com/mail/u/0/#inbox"
+   }
+  ]
+ },
+ {
+  "order": 3,
+  "label": "Purchases & Receipts",
+  "new": 6,
+  "hot": false,
+  "headline": "Mostly deliveries: boots, a lamp and a photo book.",
+  "items": [
+   {
+    "text": "Delivered: Northside boots",
+    "link": "https://mail.google.com/mail/u/0/#inbox"
+   }
+  ]
+ },
+ {
+  "order": 4,
+  "label": "Newsletters",
+  "new": 24,
+  "hot": false,
+  "headline": "12 tech, 7 design and 5 others. The best stories are on the News tab.",
+  "items": []
+ },
+ {
+  "order": 5,
+  "label": "Promotional Materials",
+  "new": 31,
+  "hot": false,
+  "headline": "Mostly Black Friday sales.",
+  "items": []
+ },
+ {
+  "order": 6,
+  "label": "Health",
+  "new": 0,
+  "hot": false,
+  "headline": "Quiet this week.",
+  "items": []
+ }
+]

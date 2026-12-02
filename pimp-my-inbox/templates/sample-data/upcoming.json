@@ -1,0 +1,65 @@
+[
+ {
+  "date": "2026-12-05",
+  "what": "Dentist check-up",
+  "kind": "Appointment",
+  "amount": "",
+  "note": "9:30am",
+  "calendar": "No",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "date": "2026-12-07",
+  "what": "Energy direct debit",
+  "kind": "Payment",
+  "amount": "£64.00",
+  "note": "Same as last month",
+  "calendar": "No",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "date": "2026-12-12",
+  "what": "Cabin weekend",
+  "kind": "Event",
+  "amount": "",
+  "note": "Until 14 Dec",
+  "calendar": "No",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "date": "2026-12-15",
+  "what": "Streaming plan renews",
+  "kind": "Renewal",
+  "amount": "£10.99",
+  "note": "",
+  "calendar": "No",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "date": "2026-12-19",
+  "what": "Last day to return boots",
+  "kind": "Expiry",
+  "amount": "",
+  "note": "Estimate",
+  "calendar": "No",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "date": "2026-12-31",
+  "what": "Bookshop voucher expires",
+  "kind": "Expiry",
+  "amount": "£20",
+  "note": "",
+  "calendar": "No",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "date": "2027-01-08",
+  "what": "Car MOT due",
+  "kind": "Appointment",
+  "amount": "",
+  "note": "Book a garage",
+  "calendar": "No",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ }
+]

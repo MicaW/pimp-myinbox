@@ -1,0 +1,17 @@
+[
+ {
+  "sender": "Fashion Store",
+  "emails": 19,
+  "note": "Sales"
+ },
+ {
+  "sender": "Gadget Deals",
+  "emails": 14,
+  "note": "Daily offers"
+ },
+ {
+  "sender": "Coffee Club",
+  "emails": 9,
+  "note": "Keep if you use the points"
+ }
+]

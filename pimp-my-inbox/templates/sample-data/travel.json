@@ -1,0 +1,18 @@
+[
+ {
+  "start": "2027-02-14T07:05",
+  "end": "2027-02-18",
+  "what": "Flight to Lisbon",
+  "detail": "London Gatwick to Lisbon, back on 18 Feb.",
+  "ref": "Ref ABC123",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "start": "2027-07-02T15:00",
+  "end": "2027-07-04",
+  "what": "Summer festival",
+  "detail": "2 weekend tickets. Wristbands are posted in June.",
+  "ref": "Order 445566",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ }
+]

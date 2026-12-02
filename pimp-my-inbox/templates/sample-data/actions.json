@@ -1,0 +1,56 @@
+[
+ {
+  "id": "reply-jo",
+  "priority": "Urgent",
+  "item": "Reply to Jo about the cabin weekend",
+  "detail": "Jo asked on 18 Nov whether you can make 12 to 14 Dec and needs to confirm numbers with the host.",
+  "due": "Waiting since 18 Nov",
+  "area": "Friends & Family",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "id": "refund-gym",
+  "priority": "Urgent",
+  "item": "Chase your gym refund",
+  "detail": "Pulse Gym agreed to refund £35 for the double charge and said it would arrive by 28 Nov.",
+  "due": "Was due 28 Nov",
+  "area": "Bills",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "id": "council-tax",
+  "priority": "This week",
+  "item": "Check your council tax bill",
+  "detail": "The council sent a revised bill for the rest of the year after your discount ended.",
+  "due": "Sent 26 Nov",
+  "area": "Admin",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "id": "vet",
+  "priority": "This week",
+  "item": "Book Biscuit's booster jab",
+  "detail": "The vet reminder says Biscuit's annual booster is due this month.",
+  "due": "Due Dec",
+  "area": "Pets",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "id": "canvass",
+  "priority": "When you can",
+  "item": "Answer the electoral roll canvass",
+  "detail": "Confirm who lives at your address online. It takes about two minutes.",
+  "due": "Sent 10 Nov",
+  "area": "Admin",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "id": "photos",
+  "priority": "When you can",
+  "item": "Download your photo book proof",
+  "detail": "The proof link expires in 30 days.",
+  "due": "Sent 20 Nov",
+  "area": "Purchases",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ }
+]

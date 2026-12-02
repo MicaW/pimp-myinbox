@@ -1,0 +1,37 @@
+[
+ {
+  "id": "gym",
+  "big": "Pulse Gym owes you £35",
+  "text": "The refund for the double charge was due by 28 Nov. Check your bank and chase them if it isn't there.",
+  "kind": "Money",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "id": "boots",
+  "big": "Return the boots by 19 Dec",
+  "text": "17 days left to send the £89 boots back to Northside. The date is estimated from their 30-day policy.",
+  "kind": "Deadline",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "id": "phone",
+  "big": "Your phone plan goes up £2.50",
+  "text": "From your January bill it will be £18.50 a month. Worth comparing SIM-only deals.",
+  "kind": "Heads up",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ },
+ {
+  "id": "food",
+  "big": "£212 on eating out since October",
+  "text": "Your biggest spending category, mostly weekend brunches and two birthday dinners.",
+  "kind": "Pattern",
+  "link": ""
+ },
+ {
+  "id": "voucher",
+  "big": "Book voucher ends 31 Dec",
+  "text": "Your £20 bookshop voucher expires at the end of the month.",
+  "kind": "Deadline",
+  "link": "https://mail.google.com/mail/u/0/#inbox"
+ }
+]
