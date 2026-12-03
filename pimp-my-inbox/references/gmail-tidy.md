@@ -42,7 +42,7 @@ The Gmail connector can't create filters, but Gmail can import them. Build a `ma
   <entry>
     <category term='filter'/>
     <title>Mail Filter</title>
-    <apps:property name='from' value='octopus.energy OR ovoenergy.com'/>
+    <apps:property name='from' value='bills@energy-company.example OR billing@phone-company.example'/>
     <apps:property name='label' value='Bills &amp; Receipts'/>
     <apps:property name='shouldNeverSpam' value='true'/>
   </entry>
